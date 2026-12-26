@@ -1,0 +1,11 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The app lives in a subfolder, so Netlify has to build from there.
+# `publish` is relative to `base`.
+# Dependencies are installed in the command because not every build
+# environment installs them for a subfolder. The build needs the dev
+# dependencies too (TypeScript and Vite).
+[build]
+  base = "HiFiAsia.net"
+  command = "npm ci --include=dev && npm run build"
+  publish = "dist"
