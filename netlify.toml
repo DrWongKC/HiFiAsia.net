@@ -6,6 +6,5 @@
 # environment installs them for a subfolder. The build needs the dev
 # dependencies too (TypeScript and Vite).
 [build]
-  base = "HiFiAsia.net"
   command = "npm ci --include=dev && npm run build"
   publish = "dist"
