@@ -1,13 +1,15 @@
 import type { MouseEvent } from "react";
+import type { Article } from "../../types/article.ts";
 import { Icon } from "../ui/Icon.tsx";
 import { ArticleArtwork } from "./ArticleArtwork.tsx";
 import styles from "./ArticleCard.module.css";
 
 interface ArticleCardProps {
-  readonly onOpenArticle: () => void;
+  readonly article: Article;
+  readonly onOpenArticle: (article: Article) => void;
 }
 
-export function ArticleCard({ onOpenArticle }: ArticleCardProps) {
+export function ArticleCard({ article, onOpenArticle }: ArticleCardProps) {
   function handleClick(event: MouseEvent<HTMLAnchorElement>): void {
     if (
       event.metaKey ||
@@ -19,37 +21,41 @@ export function ArticleCard({ onOpenArticle }: ArticleCardProps) {
       return;
     }
     event.preventDefault();
-    onOpenArticle();
+    onOpenArticle(article);
   }
 
   return (
     <article className={styles.card}>
       <div className={styles.media}>
         <ArticleArtwork className={styles.artwork} />
-        <span className={styles.gearChip}>Article Reference Gear Model</span>
+        <span className={styles.gearChip}>{article.referenceGear.model}</span>
       </div>
 
       <div className={styles.content}>
         <div>
           <div className={styles.meta}>
-            <span className={styles.category}>Article Category</span>
+            <span className={styles.category}>{article.category}</span>
             <span aria-hidden="true">·</span>
-            <time dateTime={""}>Article Published At</time>
+            <time dateTime={article.publishedAt}>{article.publishedAt}</time>
             <span aria-hidden="true">·</span>
-            <span>Reading Time Minutes</span>
+            <span>{article.readingTimeMinutes} min read</span>
           </div>
 
           <h3 className={styles.title}>
-            <a href="#article" className={styles.titleLink} onClick={handleClick}>
-              Article Title
+            <a
+              href={`#article/${article.slug}`}
+              className={styles.titleLink}
+              onClick={handleClick}
+            >
+              {article.title}
             </a>
           </h3>
 
-          <p className={styles.excerpt}>Article Excerpt</p>
+          <p className={styles.excerpt}>{article.excerpt}</p>
         </div>
 
         <div className={styles.footer}>
-          <span className={styles.author}>Article Author Name</span>
+          <span className={styles.author}>{article.author.name}</span>
           <span className={styles.readMore}>
             Read
             <Icon name="arrow-right" size={14} />

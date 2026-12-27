@@ -5,19 +5,24 @@ import { ArticleReader } from "./components/articles/ArticleReader.tsx";
 import { FeaturedArticleCard } from "./components/articles/FeaturedArticleCard.tsx";
 import { SiteFooter } from "./components/layout/SiteFooter.tsx";
 import { SiteHeader } from "./components/layout/SiteHeader.tsx";
+import { ARTICLES } from "./data/articles.ts";
 import { useTheme } from "./hooks/useTheme.ts";
+import type { Article } from "./types/article.ts";
+
+const featuredArticle =
+  ARTICLES.find((article) => article.featured) ?? ARTICLES[0];
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
-  const [isArticleOpen, setIsArticleOpen] = useState(false);
+  const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
 
-  function openArticle(): void {
-    setIsArticleOpen(true);
+  function openArticle(article: Article): void {
+    setSelectedArticle(article);
     window.scrollTo({ top: 0 });
   }
 
   function closeArticle(): void {
-    setIsArticleOpen(false);
+    setSelectedArticle(null);
     window.scrollTo({ top: 0 });
   }
 
@@ -29,8 +34,8 @@ export function App() {
         onGoHome={closeArticle}
       />
       <main id="main-content" className={styles.main}>
-        {isArticleOpen ? (
-          <ArticleReader onClose={closeArticle} />
+        {selectedArticle ? (
+          <ArticleReader article={selectedArticle} onClose={closeArticle} />
         ) : (
           <div className={styles.indexContainer}>
             <header className={styles.masthead}>
@@ -44,12 +49,17 @@ export function App() {
                 architecture, transducers, and room acoustics across Asia.
               </p>
             </header>
-            <section
-              className={styles.featuredSection}
-              aria-label="Cover story"
-            >
-              <FeaturedArticleCard onOpenArticle={openArticle} />
-            </section>
+            {featuredArticle && (
+              <section
+                className={styles.featuredSection}
+                aria-label="Cover story"
+              >
+                <FeaturedArticleCard
+                  article={featuredArticle}
+                  onOpenArticle={openArticle}
+                />
+              </section>
+            )}
             <section
               className={styles.gridSection}
               aria-label="Editorial essays"

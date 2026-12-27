@@ -1,12 +1,15 @@
+import type { Article } from "../../types/article.ts";
 import { Icon } from "../ui/Icon.tsx";
 import { ArticleArtwork } from "./ArticleArtwork.tsx";
+import { ArticleContentBlocks } from "./ArticleContentBlocks.tsx";
 import styles from "./ArticleReader.module.css";
 
 interface ArticleReaderProps {
+  readonly article: Article;
   readonly onClose: () => void;
 }
 
-export function ArticleReader({ onClose }: ArticleReaderProps) {
+export function ArticleReader({ article, onClose }: ArticleReaderProps) {
   return (
     <>
       <div
@@ -27,29 +30,31 @@ export function ArticleReader({ onClose }: ArticleReaderProps) {
           </button>
 
           <div className={styles.breadcrumb} aria-label="Breadcrumb">
-            <span>Article Category</span>
+            <span>{article.category}</span>
             <span aria-hidden="true">/</span>
-            <span>Article Reference Gear Model</span>
+            <span>{article.referenceGear.model}</span>
           </div>
         </div>
 
         <header className={styles.heroHeader}>
           <div className={styles.metaRow}>
-            <span className={styles.categoryBadge}>Article Category</span>
-            <time dateTime={"00:00"}>27 December 2026</time>
+            <span className={styles.categoryBadge}>{article.category}</span>
+            <time dateTime={article.publishedAt}>{article.publishedAt}</time>
             <span aria-hidden="true">·</span>
-            <span className={styles.readTime}>Read Time</span>
+            <span className={styles.readTime}>
+              {article.readingTimeMinutes} min read
+            </span>
           </div>
 
-          <h1 className={styles.title}>Article Title</h1>
-          <p className={styles.subtitle}>Article Subtitle</p>
+          <h1 className={styles.title}>{article.title}</h1>
+          <p className={styles.subtitle}>{article.subtitle}</p>
 
           <div className={styles.authorRow}>
-            <span className={styles.authorName}>Article Author Name</span>
+            <span className={styles.authorName}>{article.author.name}</span>
             <span aria-hidden="true">·</span>
-            <span>Article Author Role</span>
+            <span>{article.author.role}</span>
             <span aria-hidden="true">·</span>
-            <span>Article Author Location</span>
+            <span>{article.author.location}</span>
           </div>
         </header>
 
@@ -59,7 +64,7 @@ export function ArticleReader({ onClose }: ArticleReaderProps) {
 
         <div className={styles.contentLayout}>
           <div className={styles.articleColumn}>
-            {/* <ArticleContentBlocks blocks={article.blocks} /> */}
+            <ArticleContentBlocks blocks={article.blocks} />
           </div>
 
           <aside
@@ -68,23 +73,32 @@ export function ArticleReader({ onClose }: ArticleReaderProps) {
           >
             <section className={styles.specPanel}>
               <p className={styles.panelKicker}>Reference Test Bench</p>
-              <h2 className={styles.gearTitle}>Article Reference Gear Model</h2>
+              <h2 className={styles.gearTitle}>
+                {article.referenceGear.model}
+              </h2>
               <p className={styles.gearMeta}>
-                Article Reference Gear Topology · Article Reference Gear Origin
+                {article.referenceGear.topology} ·{" "}
+                {article.referenceGear.origin}
               </p>
 
               <dl className={styles.specList}>
-                <div className={styles.specItem}>
-                  <dt className={styles.specTerm}>Spec Label</dt>
-                  <dd className={styles.specDesc}>Spec Value</dd>
-                </div>
+                {article.referenceGear.specs.map((spec) => (
+                  <div key={spec.label} className={styles.specItem}>
+                    <dt className={styles.specTerm}>{spec.label}</dt>
+                    <dd className={styles.specDesc}>{spec.value}</dd>
+                  </div>
+                ))}
               </dl>
             </section>
 
             <section className={styles.specPanel} aria-label="Article topics">
               <p className={styles.panelKicker}>Topics Covered</p>
               <div className={styles.tagList}>
-                <span className={styles.tag}>tag</span>
+                {article.tags.map((tag) => (
+                  <span key={tag} className={styles.tag}>
+                    {tag}
+                  </span>
+                ))}
               </div>
             </section>
           </aside>
