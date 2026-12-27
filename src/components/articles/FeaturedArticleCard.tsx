@@ -1,5 +1,3 @@
-import type { MouseEvent } from "react";
-import { Icon } from "../ui/Icon.tsx";
 import { ArticleArtwork } from "./ArticleArtwork.tsx";
 import styles from "./FeaturedArticleCard.module.css";
 
@@ -7,23 +5,7 @@ interface FeaturedArticleCardProps {
   readonly onOpenArticle: () => void;
 }
 
-export function FeaturedArticleCard({
-  onOpenArticle,
-}: FeaturedArticleCardProps) {
-  function handleClick(event: MouseEvent<HTMLAnchorElement>): void {
-    if (
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey ||
-      event.button !== 0
-    ) {
-      return;
-    }
-    event.preventDefault();
-    onOpenArticle();
-  }
-
+export function FeaturedArticleCard({}: FeaturedArticleCardProps) {
   return (
     <article className={styles.card}>
       <div className={styles.media}>
