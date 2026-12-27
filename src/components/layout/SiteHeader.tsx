@@ -1,20 +1,18 @@
-import type { MouseEvent } from 'react'
-import type { ThemeMode } from '../../types/article.ts'
-import { Icon } from '../ui/Icon.tsx'
-import styles from './SiteHeader.module.css'
+import type { MouseEvent } from "react";
+import type { ThemeMode } from "../../types/article.ts";
+import { Icon } from "../ui/Icon.tsx";
+import styles from "./SiteHeader.module.css";
 
 interface SiteHeaderProps {
-  readonly theme: ThemeMode
-  readonly onToggleTheme: () => void
-  readonly onGoHome: () => void
-  readonly totalArticles: number
+  readonly theme: ThemeMode;
+  readonly onToggleTheme: () => void;
+  readonly onGoHome: () => void;
 }
 
 export function SiteHeader({
   theme,
   onToggleTheme,
   onGoHome,
-  totalArticles,
 }: SiteHeaderProps) {
   function handleBrandClick(event: MouseEvent<HTMLAnchorElement>): void {
     if (
@@ -24,14 +22,16 @@ export function SiteHeader({
       event.altKey ||
       event.button !== 0
     ) {
-      return
+      return;
     }
-    event.preventDefault()
-    onGoHome()
+    event.preventDefault();
+    onGoHome();
   }
 
   const nextModeLabel =
-    theme === 'dark' ? 'Switch to light reading mode' : 'Switch to dark studio mode'
+    theme === "dark"
+      ? "Switch to light reading mode"
+      : "Switch to dark studio mode";
 
   return (
     <header className={styles.header}>
@@ -42,39 +42,32 @@ export function SiteHeader({
           onClick={handleBrandClick}
           aria-label="HiFiAsia home"
         >
-          <span className={styles.brandMark}>
+          {/*  <span className={styles.brandMark}>
             <Icon name="disc" size={20} />
-          </span>
+          </span> */}
           <span className={styles.brandText}>
             <span className={styles.brandTitle}>
               HiFiAsia<span className={styles.brandAccent}>.net</span>
             </span>
-            <span className={styles.brandSubtitle}>
-              High-Fidelity Audio Journal
-            </span>
+            <span className={styles.brandSubtitle}>KAI's HiFi Website</span>
           </span>
         </a>
 
         <div className={styles.actions}>
-          <span className={styles.badge}>
-            <span className={styles.dot} aria-hidden="true" />
-            {totalArticles} Reference Essays
-          </span>
-
           <button
             type="button"
             className={styles.themeButton}
             onClick={onToggleTheme}
             aria-label={nextModeLabel}
-            aria-pressed={theme === 'light'}
+            aria-pressed={theme === "light"}
           >
-            <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />
+            <Icon name={theme === "dark" ? "sun" : "moon"} size={16} />
             <span className={styles.themeLabel}>
-              {theme === 'dark' ? 'Daylight' : 'Studio'}
+              {theme === "dark" ? "Daylight" : "Studio"}
             </span>
           </button>
         </div>
       </div>
     </header>
-  )
+  );
 }

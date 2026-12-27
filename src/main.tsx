@@ -1,19 +1,19 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { App } from './App.tsx'
-import { ErrorBoundary } from './components/ui/ErrorBoundary.tsx'
-import './styles/tokens.css'
-import './styles/global.css'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { App } from "./App.tsx";
+// import { ErrorBoundary } from "./components/ui/ErrorBoundary.tsx";
+import "./styles/tokens.css";
+import "./styles/global.css";
 
-const rootElement = document.getElementById('root')
+const rootElement = document.getElementById("root");
 if (!rootElement) {
-  throw new Error('Root mount element (#root) was not found in index.html')
+  throw new Error("Root mount element (#root) was not found in index.html");
 }
 
 createRoot(rootElement).render(
   <StrictMode>
-    <ErrorBoundary>
-      <App />
-    </ErrorBoundary>
+    {/* <ErrorBoundary> */}
+    <App />
+    {/* </ErrorBoundary> */}
   </StrictMode>,
-)
+);

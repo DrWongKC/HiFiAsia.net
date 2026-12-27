@@ -1,14 +1,6 @@
-import {
-  ARTICLE_CATEGORIES,
-  type CategoryFilter,
-} from '../../types/article.ts'
-import styles from './SiteFooter.module.css'
+import styles from "./SiteFooter.module.css";
 
-interface SiteFooterProps {
-  readonly onSelectCategory: (category: CategoryFilter) => void
-}
-
-export function SiteFooter({ onSelectCategory }: SiteFooterProps) {
+export function SiteFooter() {
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
@@ -23,27 +15,16 @@ export function SiteFooter({ onSelectCategory }: SiteFooterProps) {
 
         <div className={styles.linksGroup}>
           <p className={styles.linksHeading}>Browse Sections</p>
-          <div className={styles.categoryList}>
-            {ARTICLE_CATEGORIES.map((category) => (
-              <button
-                key={category}
-                type="button"
-                className={styles.categoryButton}
-                onClick={() => {
-                  onSelectCategory(category)
-                }}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
         </div>
       </div>
 
       <div className={styles.bottom}>
-        <span>© {new Date().getFullYear()} HiFiAsia.net</span>
-        <span>Calibrated for reference listening rooms &amp; personal audio</span>
+        <span>© {new Date().getFullYear()} HiFiAsia.net | by ᴋᴀɪ(🛸)™</span>
+        <span>
+          Some Gen AI + lots of human expertise were used in building of this
+          website
+        </span>
       </div>
     </footer>
-  )
+  );
 }

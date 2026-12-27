@@ -1,26 +1,15 @@
-import type { MouseEvent } from 'react'
-import type { Article } from '../../types/article.ts'
-import {
-  buildArticleSearchUrl,
-  formatPublishDate,
-  formatReadingTime,
-} from '../../utils/formatters.ts'
-import { Icon } from '../ui/Icon.tsx'
-import { ArticleArtwork } from './ArticleArtwork.tsx'
-import styles from './FeaturedArticleCard.module.css'
+import type { MouseEvent } from "react";
+import { Icon } from "../ui/Icon.tsx";
+import { ArticleArtwork } from "./ArticleArtwork.tsx";
+import styles from "./FeaturedArticleCard.module.css";
 
 interface FeaturedArticleCardProps {
-  readonly article: Article
-  readonly onOpenArticle: (slug: string) => void
+  readonly onOpenArticle: () => void;
 }
 
 export function FeaturedArticleCard({
-  article,
   onOpenArticle,
 }: FeaturedArticleCardProps) {
-  const href = buildArticleSearchUrl('', article.slug)
-  const previewSpecs = article.referenceGear.specs.slice(0, 2)
-
   function handleClick(event: MouseEvent<HTMLAnchorElement>): void {
     if (
       event.metaKey ||
@@ -29,59 +18,54 @@ export function FeaturedArticleCard({
       event.altKey ||
       event.button !== 0
     ) {
-      return
+      return;
     }
-    event.preventDefault()
-    onOpenArticle(article.slug)
+    event.preventDefault();
+    onOpenArticle();
   }
 
   return (
     <article className={styles.card}>
       <div className={styles.media}>
-        <ArticleArtwork variant={article.artwork} className={styles.artwork} />
-        <span className={styles.coverBadge}>Cover Story</span>
+        <ArticleArtwork className={styles.artwork} />
       </div>
 
       <div className={styles.body}>
         <div>
           <div className={styles.metaTop}>
-            <span className={styles.category}>{article.category}</span>
-            <span aria-hidden="true">·</span>
-            <time dateTime={article.publishedAt}>
-              {formatPublishDate(article.publishedAt)}
-            </time>
-            <span aria-hidden="true">·</span>
-            <span>{formatReadingTime(article.readingTimeMinutes)}</span>
+            <span className={styles.category}>Wong, Kai Chong</span>
+            <span>9th November 1995</span>
           </div>
-
-          <h2 className={styles.title}>
-            <a href={href} className={styles.titleLink} onClick={handleClick}>
-              {article.title}
-            </a>
-          </h2>
-
-          <p className={styles.excerpt}>{article.excerpt}</p>
+          <h2 className={styles.title}>My Journey</h2>
+          <p className={styles.excerpt}>A summary of my audiophile journey</p>
         </div>
 
-        <div className={styles.specStrip}>
-          {previewSpecs.map((spec) => (
-            <div key={spec.label}>
-              <span className={styles.specLabel}>{spec.label}</span>
-              <span className={styles.specValue}>{spec.value}</span>
-            </div>
-          ))}
+        {/* <div className={styles.specStrip}>
+          <div>
+            <span className={styles.specLabel}>Spec Label</span>
+            <span className={styles.specValue}>Spec Value</span>
+          </div>
+        </div> */}
+        <div>
+          Lorem Ipsum is simply dummy text of the printing and typesetting
+          industry. Lorem Ipsum has been the industry's standard dummy text ever
+          since 1966, when designers at Letraset and James Mosley, the librarian
+          at St Bride Printing Library in London, took a 1914 Cicero translation
+          and scrambled it to make dummy text for Letraset's Body Type sheets.
+          It has survived not only many decades, but also the leap into
+          electronic typesetting, remaining essentially unchanged. It was
+          popularised thanks to these sheets and more recently with desktop
+          publishing software like Aldus PageMaker and Microsoft Word including
+          versions of Lorem Ipsum.
         </div>
 
-        <div className={styles.footer}>
+        {/* <div className={styles.footer}>
           <span className={styles.author}>
-            By <strong>{article.author.name}</strong> · {article.author.location}
+            By <strong>Wong, Kai Chong</strong>
           </span>
-          <span className={styles.cta}>
-            Read Essay
-            <Icon name="arrow-right" size={16} />
-          </span>
-        </div>
+          <span className={styles.cta}></span>
+        </div> */}
       </div>
     </article>
-  )
+  );
 }

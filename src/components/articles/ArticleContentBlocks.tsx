@@ -1,11 +1,11 @@
-import type { ContentBlock } from '../../types/article.ts'
-import { assertNever } from '../../utils/assertNever.ts'
-import { cn } from '../../utils/cn.ts'
-import { Icon } from '../ui/Icon.tsx'
-import styles from './ArticleContentBlocks.module.css'
+import type { ContentBlock } from "../../types/article.ts";
+import { assertNever } from "../../utils/assertNever.ts";
+import { cn } from "../../utils/cn.ts";
+import { Icon } from "../ui/Icon.tsx";
+import styles from "./ArticleContentBlocks.module.css";
 
 interface ArticleContentBlocksProps {
-  readonly blocks: readonly ContentBlock[]
+  readonly blocks: readonly ContentBlock[];
 }
 
 export function ArticleContentBlocks({ blocks }: ArticleContentBlocksProps) {
@@ -13,19 +13,19 @@ export function ArticleContentBlocks({ blocks }: ArticleContentBlocksProps) {
     <div className={styles.prose}>
       {blocks.map((block) => renderBlock(block))}
     </div>
-  )
+  );
 }
 
 function renderBlock(block: ContentBlock) {
   switch (block.type) {
-    case 'paragraph':
+    case "paragraph":
       return (
         <p key={block.id} className={styles.paragraph}>
           {block.text}
         </p>
-      )
+      );
 
-    case 'heading':
+    case "heading":
       return block.level === 2 ? (
         <h2 key={block.id} className={styles.heading2}>
           {block.text}
@@ -34,9 +34,9 @@ function renderBlock(block: ContentBlock) {
         <h3 key={block.id} className={styles.heading3}>
           {block.text}
         </h3>
-      )
+      );
 
-    case 'pullQuote':
+    case "pullQuote":
       return (
         <blockquote key={block.id} className={styles.pullQuote}>
           <div className={styles.quoteIcon}>
@@ -49,15 +49,15 @@ function renderBlock(block: ContentBlock) {
             </cite>
           )}
         </blockquote>
-      )
+      );
 
-    case 'callout':
+    case "callout":
       return (
         <aside
           key={block.id}
           className={cn(
             styles.callout,
-            block.tone === 'technical'
+            block.tone === "technical"
               ? styles.calloutTechnical
               : styles.calloutListening,
           )}
@@ -65,9 +65,9 @@ function renderBlock(block: ContentBlock) {
           <p className={styles.calloutTitle}>{block.title}</p>
           <p className={styles.calloutBody}>{block.body}</p>
         </aside>
-      )
+      );
 
-    case 'listeningNotes':
+    case "listeningNotes":
       return (
         <aside
           key={block.id}
@@ -82,14 +82,14 @@ function renderBlock(block: ContentBlock) {
             <span className={styles.formatBadge}>{block.format}</span>
           </div>
           <p className={styles.trackTitle}>
-            “{block.trackTitle}”{' '}
+            “{block.trackTitle}”{" "}
             <span className={styles.trackArtist}>— {block.artist}</span>
           </p>
           <p className={styles.trackNotes}>{block.notes}</p>
         </aside>
-      )
+      );
 
     default:
-      return assertNever(block, 'Unsupported content block')
+      return assertNever(block, "Unsupported content block");
   }
 }
